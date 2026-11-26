@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#087b55"><title>ATM Digital Bank — Demo</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand"><span class="brand-mark">A</span><span>ATM <small>DIGITAL BANK</small></span></div>
+      <nav id="sideNav">
+        <button class="nav-item active" data-page="home">⌂ <span>Home</span></button>
+        <button class="nav-item" data-page="transfer">⇄ <span>Transfer</span></button>
+        <button class="nav-item" data-page="airtime">▣ <span>Airtime & Data</span></button>
+        <button class="nav-item" data-page="bills">▤ <span>Pay bills</span></button>
+        <button class="nav-item" data-page="savings">◷ <span>Savings goals</span></button>
+        <button class="nav-item" data-page="cards">▭ <span>Virtual card</span></button>
+        <button class="nav-item" data-page="history">◴ <span>Transactions</span></button>
+        <button class="nav-item" data-page="support">? <span>Help & support</span></button>
+      </nav>
+      <div class="sidebar-bottom"><span class="demo-pill">DEMO ENVIRONMENT</span><button id="logoutBtn" class="logout">↪ Log out</button></div>
+    </aside>
+    <main class="main">
+      <header class="topbar"><button id="menuBtn" class="menu-btn">☰</button><div><strong id="pageTitle">Overview</strong><small>Welcome to your demo wallet</small></div><div class="top-actions"><span class="demo-pill">DEMO</span><button id="profileBtn" class="avatar">AT</button></div></header>
+      <section id="authView" class="auth-wrap">
+        <div class="auth-card"><div class="brand auth-brand"><span class="brand-mark">A</span><span>ATM <small>DIGITAL BANK</small></span></div>
+          <h1 id="authHeading">Welcome back</h1><p class="muted">Sign in to your educational demo wallet.</p>
+          <form id="loginForm"><label>Email address<input id="loginEmail" type="email" required placeholder="you@example.com"></label><label>Password<input id="loginPassword" type="password" required minlength="6" placeholder="At least 6 characters"></label><button class="primary full" type="submit">Log in</button></form>
+          <form id="registerForm" class="hidden"><label>Full name<input id="regName" required placeholder="Your full name"></label><label>Email address<input id="regEmail" type="email" required placeholder="you@example.com"></label><label>Password<input id="regPassword" type="password" required minlength="6" placeholder="At least 6 characters"></label><button class="primary full" type="submit">Create demo account</button></form>
+          <p class="auth-switch"><span id="switchText">New here?</span> <button id="switchAuth" class="text-btn">Create an account</button></p>
+          <p class="tiny-note">No real money, bank credentials or payment networks are used.</p>
+        </div>
+      </section>
+      <section id="appView" class="hidden">
+        <div id="page-home" class="page">
+          <div class="hero-card"><div><p class="eyebrow">TOTAL DEMO BALANCE</p><div class="balance-line">₦<strong id="balance">0.00</strong><button id="toggleBalance" class="eye">◉</button></div><p class="wallet-label">Wallet ID: <b id="walletId">—</b></p></div><button class="light-btn" data-go="fund">＋ Add demo money</button></div>
+          <div class="quick-grid">
+            <button data-page="transfer"><i>⇄</i>Transfer</button><button data-page="airtime"><i>▣</i>Airtime</button><button data-page="airtime"><i>◫</i>Data</button><button data-page="bills"><i>▤</i>Pay bills</button><button data-page="fund"><i>＋</i>Add money</button><button data-page="savings"><i>◷</i>Savings</button><button data-page="cards"><i>▭</i>Cards</button><button data-page="history"><i>◴</i>History</button>
+          </div>
+          <div class="section-head"><h2>Recent transactions</h2><button class="text-btn" data-page="history">See all</button></div><div id="recentList" class="transaction-list"></div>
+          <div class="notice">This is a classroom simulation. All transactions are fictional and remain inside this demo application.</div>
+        </div>
+        <div id="page-fund" class="page hidden"><div class="panel narrow"><h2>Add demo money</h2><p class="muted">Increase your simulated wallet balance. No real payment is made.</p><form id="fundForm"><label>Amount (₦)<input id="fundAmount" type="number" min="100" max="1000000" required placeholder="e.g. 5000"></label><button class="primary full">Add to demo wallet</button></form></div></div>
+        <div id="page-transfer" class="page hidden"><div class="panel narrow"><h2>Demo transfer</h2><p class="muted">Send simulated funds to another registered demo wallet.</p><form id="transferForm"><label>Recipient wallet ID<input id="recipientId" required placeholder="ATM12345678"></label><label>Amount (₦)<input id="transferAmount" type="number" min="50" required></label><label>Payment description<input id="transferNote" maxlength="80" placeholder="What is this for?"></label><label>Demo transaction PIN<input id="transferPin" type="password" inputmode="numeric" minlength="4" maxlength="4" required placeholder="4 digits"></label><button class="primary full">Transfer demo funds</button></form></div></div>
+        <div id="page-airtime" class="page hidden"><div class="panel narrow"><h2>Airtime & data</h2><p class="muted">Simulate a prepaid mobile purchase.</p><form id="airtimeForm"><label>Service<select id="telco"><option>MTN</option><option>Airtel</option><option>Glo</option><option>9mobile</option></select></label><label>Purchase type<select id="purchaseType"><option>Airtime</option><option>Data</option></select></label><label>Phone number<input id="phoneNumber" type="tel" required pattern="[0-9+ ]{10,15}" placeholder="08012345678"></label><label>Amount (₦)<input id="airtimeAmount" type="number" min="50" required></label><button class="primary full">Continue demo purchase</button></form></div></div>
+        <div id="page-bills" class="page hidden"><div class="panel narrow"><h2>Pay a bill</h2><p class="muted">Choose a bill category to create a fictional payment record.</p><form id="billForm"><label>Bill category<select id="billCategory"><option>Electricity</option><option>Television</option><option>Internet</option></select></label><label>Provider<input id="billProvider" required placeholder="e.g. AEDC, DSTV, Startimes"></label><label>Customer / meter reference<input id="billReference" required></label><label>Amount (₦)<input id="billAmount" type="number" min="100" required></label><button class="primary full">Pay demo bill</button></form></div></div>
+        <div id="page-savings" class="page hidden"><div class="panel narrow"><h2>Savings goals</h2><p class="muted">Create a goal and track progress. This does not earn interest.</p><form id="savingsForm"><label>Goal name<input id="goalName" required placeholder="e.g. New laptop"></label><label>Target amount (₦)<input id="goalTarget" type="number" min="100" required></label><button class="primary full">Create savings goal</button></form><div id="goalsList"></div></div></div>
+        <div id="page-cards" class="page hidden"><div class="panel narrow"><h2>Virtual demo card</h2><div class="demo-card"><div class="card-top">ATM DIGITAL BANK <span>DEMO</span></div><div class="chip"></div><div class="card-number">•••• &nbsp; •••• &nbsp; •••• &nbsp; 2048</div><div class="card-bottom"><span id="cardName">DEMO USER</span><b>VISA*</b></div></div><p class="muted">Illustrative card only. It has no card number, payment capability or connection to a card network.</p></div></div>
+        <div id="page-history" class="page hidden"><div class="section-head"><h2>Transaction history</h2><button id="exportBtn" class="secondary">Export CSV</button></div><div id="historyList" class="transaction-list"></div></div>
+        <div id="page-support" class="page hidden"><div class="panel narrow"><h2>Help & support</h2><p class="muted">Send a support request to the demo administrator.</p><form id="supportForm"><label>Topic<input id="supportTopic" required></label><label>Message<textarea id="supportMessage" required rows="4"></textarea></label><button class="primary full">Submit request</button></form><div id="supportList"></div></div></div>
+        <div id="page-profile" class="page hidden"><div class="panel narrow"><h2>My profile</h2><p><b>Name:</b> <span id="profileName"></span></p><p><b>Email:</b> <span id="profileEmail"></span></p><p><b>Wallet ID:</b> <span id="profileWallet"></span></p><form id="pinForm"><h3>Set / change demo PIN</h3><label>New 4-digit PIN<input id="newPin" type="password" inputmode="numeric" minlength="4" maxlength="4" required></label><button class="primary">Save demo PIN</button></form></div></div>
+        <div id="page-admin" class="page hidden"><div class="section-head"><h2>Administration</h2><span class="demo-pill">ADMIN DEMO</span></div><div class="stats-grid" id="adminStats"></div><div class="panel"><h3>Demo users</h3><div id="adminUsers"></div></div><div class="panel"><h3>All demo transactions</h3><div id="adminTransactions"></div></div><p class="tiny-note">Local prototype admin view. Before a public deployment, use Firebase Authentication custom claims and Firestore Security Rules for real role enforcement.</p></div>
+      </section>
+      <footer>ATM Digital Bank · Educational demo only · Not a financial institution</footer>
+    </main>
+  </div>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body></html>
