@@ -1,43 +1,24 @@
-# ATM Digital Bank — Educational Demo
+# ATM Digital Bank — replacement build
 
-A mobile-friendly, OPay-inspired **fictional wallet simulation** for a Computer Programming II assignment. It is not OPay, is not affiliated with OPay, and does not connect to banks, card networks, telecom providers or billers.
+An independent, OPay-inspired **educational banking simulation** for a Computer Programming II assignment. It is not OPay and is not affiliated with OPay or any bank.
 
-## Run locally
-1. Download and unzip this project.
-2. Open `index.html` in a modern browser.
-3. Register two demo accounts in separate browser profiles/devices to test transfers. **This starter stores data in that browser's localStorage**, so accounts do not automatically sync across devices.
+## Replace your GitHub files
+In your `atm-digital-bank` repository, replace these files with the matching files from this package:
+- `index.html`
+- `styles.css`
+- `app.js`
 
-## Publish on GitHub Pages
-1. Create a new GitHub repository, e.g. `atm-digital-bank-demo`.
-2. Upload `index.html`, `styles.css`, `app.js`, `firestore.rules`, and this README to the repository root.
-3. Open **Settings → Pages**.
-4. Under Build and deployment, choose **Deploy from a branch**, select `main` and `/ (root)`, then Save.
-5. Wait for GitHub Pages to publish the site.
+You may also upload/replace `README.md`. Do not upload this project inside an extra nested folder; the three application files must be in the repository root beside each other.
 
-## Included demo features
-- Sign up and log in (local prototype only)
-- Demo wallet ID and balance
-- Simulated wallet funding
-- Transfers between users stored in the same browser database
-- Simulated airtime/data and bill payments
-- Savings goals, virtual-card illustration, transaction history/CSV export
-- Support request form
-- Basic local administrator view is intentionally not enabled as a secure production admin system
+## GitHub commit details
+**Commit title:** `Replace ATM Digital Bank demo`
 
-## Important security limitations
-This is a **front-end classroom prototype**, not a real financial application.
-- Passwords and PINs are stored in browser localStorage in this starter. Do not use real passwords or real PINs.
-- Anyone with browser developer tools can modify local data. The local admin view is not secure.
-- Do not use OPay logos, trademarks, exact screens, real account numbers, card details or banking credentials.
-- All transactions are simulated. No actual airtime, data, bill payment, transfer, deposit or withdrawal occurs.
+**Extended description:** `Replace the initial prototype with a responsive ATM Digital Bank educational simulation. Fix account registration form switching and add demo wallet funding, internal transfers, airtime/data simulations, bill payment simulations, savings goals, virtual card preview, transaction history with CSV export, support tickets, profile/PIN settings, and local demo administration.`
 
-## Firebase upgrade (next development stage)
-To make accounts sync between devices:
-1. Create a Firebase project.
-2. Enable Firebase Authentication (Email/Password) and Cloud Firestore.
-3. Add Firebase Web SDK modules and your project's web configuration.
-4. Move all balance-changing operations into trusted Cloud Functions or another server-side backend. Never allow a browser client to directly set wallet balances.
-5. Use Firebase Authentication custom claims for admin roles. Grant `admin: true` only from a trusted Admin SDK environment, never from client-side JavaScript.
-6. Deploy and test the Firestore rules in `firestore.rules`.
+## Features
+Registration/login, demo wallet, simulated top-up, internal transfer between accounts in the same browser, mobile top-up simulation, bill payment simulation, savings goals, virtual card preview, transaction list/CSV export, support ticket form, profile and demo PIN change, local demo admin statistics and freeze/unfreeze controls.
 
-A secure multi-user wallet requires server-side transaction validation, atomic ledger entries, rate limits, audit logs, and appropriate legal/compliance review. GitHub Pages alone is static hosting and cannot securely run privileged admin or payment logic.
+## Important limitations
+This front-end version stores all accounts and transactions in browser `localStorage`. It does not sync between different phones or browsers. Passwords and PINs are not protected like a production banking system. The admin view is local-only and is not secure. Do not use real passwords, PINs, account numbers or customer data.
+
+No actual bank transfer, cash withdrawal, airtime, data, bill payment, card transaction, email verification, or password reset occurs. To build a genuine multi-user classroom system, add Firebase Authentication, Firestore and trusted server-side Cloud Functions; enforce roles using Firebase custom claims and Firestore rules. Never let browser code directly set wallet balances.
