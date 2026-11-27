@@ -1,24 +1,252 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#087b55"><title>ATM Digital Bank | Demo</title><link rel="stylesheet" href="styles.css"></head>
-<body><div id="auth" class="auth-screen"><div class="auth-card"><div class="brand"><span class="logo">A</span><span>ATM DIGITAL BANK<small>SMART DEMO WALLET</small></span></div><div class="demo-tag">EDUCATIONAL SIMULATION</div><h1 id="authTitle">Welcome back</h1><p class="muted">Sign in or create a fictional demo wallet.</p>
-<form id="loginForm"><label>Email<input id="loginEmail" type="email" required autocomplete="username"></label><label>Password<input id="loginPassword" type="password" minlength="6" required autocomplete="current-password"></label><button class="btn primary wide">Sign in</button></form>
-<form id="registerForm" class="hide"><label>Full name<input id="regName" required maxlength="60"></label><label>Email<input id="regEmail" type="email" required></label><label>Password<input id="regPassword" type="password" minlength="6" required></label><label>Confirm password<input id="regConfirm" type="password" minlength="6" required></label><button class="btn primary wide">Create demo account</button></form>
-<p class="switch"><span id="switchLabel">Don't have an account?</span> <button id="switchAuth" type="button" class="link">Create account</button></p><small class="fine">Demo only. Do not enter real banking credentials or personal financial information.</small></div></div>
-<div id="app" class="layout hide"><aside class="sidebar" id="sidebar"><div class="brand sidebrand"><span class="logo">A</span><span>ATM DIGITAL BANK<small>DEMO WALLET</small></span></div><nav id="nav">
-<button data-page="home" class="active">⌂ <span>Overview</span></button><button data-page="add">＋ <span>Add demo funds</span></button><button data-page="transfer">⇄ <span>Transfers</span></button><button data-page="airtime">▣ <span>Airtime & data</span></button><button data-page="bills">▤ <span>Bill payments</span></button><button data-page="savings">◷ <span>Savings goals</span></button><button data-page="card">▭ <span>Virtual card</span></button><button data-page="history">◴ <span>Transactions</span></button><button data-page="rewards">★ <span>Rewards & referrals</span></button><button data-page="support">? <span>Help & support</span></button><button data-page="profile">⚙ <span>Profile & security</span></button><button data-page="admin">▦ <span>Demo administration</span></button></nav><button id="logout" class="logout">↪ Log out</button></aside>
-<main class="main"><header class="topbar"><button id="menu" class="menu">☰</button><div><b id="heading">Overview</b><small>Welcome to ATM Digital Bank</small></div><div class="topright"><span class="demo-tag">DEMO MODE</span><button id="avatar" class="avatar">AT</button></div></header>
-<section id="page-home" class="page"><div class="hero"><div><small>AVAILABLE DEMO BALANCE</small><div class="balance">₦<strong id="balance">0.00</strong><button id="eye">◉</button></div><small>Wallet ID: <b id="wallet">—</b></small></div><button class="btn white" data-go="add">＋ Add funds</button></div>
-<div class="quick"><button data-go="transfer"><i>⇄</i>Transfer</button><button data-go="airtime"><i>▣</i>Airtime</button><button data-go="airtime"><i>◫</i>Data</button><button data-go="bills"><i>▤</i>Pay bills</button><button data-go="add"><i>＋</i>Add funds</button><button data-go="savings"><i>◷</i>Savings</button><button data-go="card"><i>▭</i>Card</button><button data-go="history"><i>◴</i>History</button></div>
-<div class="sectionhead"><h2>Recent activity</h2><button class="link" data-go="history">View all</button></div><div id="recent" class="list"></div><p class="notice">All balances and transactions are fictional. No real money is moved and no external provider is contacted.</p></section>
-<section id="page-add" class="page hide"><div class="panel narrow"><h2>Add demo funds</h2><p class="muted">Simulate a wallet top-up. This does not charge a card or bank account.</p><form id="addForm"><label>Amount (₦)<input id="addAmount" type="number" min="100" max="1000000" required></label><button class="btn primary">Add funds to demo wallet</button></form></div></section>
-<section id="page-transfer" class="page hide"><div class="panel narrow"><h2>Transfer demo funds</h2><p class="muted">Transfer to another account registered in this same browser storage.</p><form id="transferForm"><label>Recipient wallet ID<input id="recipient" required placeholder="ATM12345678"></label><label>Amount (₦)<input id="transferAmount" type="number" min="50" required></label><label>Narration<input id="narration" maxlength="80"></label><label>Demo transaction PIN<input id="pin" type="password" inputmode="numeric" maxlength="4" minlength="4" required></label><button class="btn primary">Transfer demo funds</button></form></div></section>
-<section id="page-airtime" class="page hide"><div class="panel narrow"><h2>Airtime & data</h2><form id="mobileForm"><label>Network<select id="network"><option>MTN</option><option>Airtel</option><option>Glo</option><option>9mobile</option></select></label><label>Service<select id="mobileType"><option>Airtime</option><option>Data bundle</option></select></label><label>Phone number<input id="mobilePhone" type="tel" pattern="[0-9+ ]{10,15}" required placeholder="08012345678"></label><label>Amount (₦)<input id="mobileAmount" type="number" min="50" required></label><button class="btn primary">Buy demo service</button></form></div></section>
-<section id="page-bills" class="page hide"><div class="panel narrow"><h2>Bill payments</h2><form id="billForm"><label>Category<select id="billType"><option>Electricity</option><option>Television</option><option>Internet</option><option>Other utility</option></select></label><label>Provider<input id="billProvider" required placeholder="e.g. AEDC / DSTV"></label><label>Meter / customer reference<input id="billRef" required></label><label>Amount (₦)<input id="billAmount" type="number" min="100" required></label><button class="btn primary">Pay demo bill</button></form></div></section>
-<section id="page-savings" class="page hide"><div class="panel narrow"><h2>Savings goals</h2><p class="muted">Track a target amount; this is not a deposit account and earns no interest.</p><form id="goalForm"><label>Goal name<input id="goalName" required></label><label>Target amount (₦)<input id="goalTarget" type="number" min="100" required></label><button class="btn primary">Create goal</button></form><div id="goals"></div></div></section>
-<section id="page-card" class="page hide"><div class="panel narrow"><h2>Virtual card preview</h2><div class="bankcard"><div class="cardhead">ATM DIGITAL BANK <b>DEMO</b></div><div class="chip"></div><div class="cardnum">•••• &nbsp; •••• &nbsp; •••• &nbsp; 2048</div><div class="cardfoot"><span id="cardName">DEMO USER</span><b>VIRTUAL</b></div></div><p class="muted">Illustrative card only. No real card number, CVV, expiry date or payment capability is issued.</p></div></section>
-<section id="page-history" class="page hide"><div class="sectionhead"><h2>Transaction history</h2><button id="csv" class="btn soft">Export CSV</button></div><div id="history" class="list"></div></section>
-<section id="page-rewards" class="page hide"><div class="panel narrow"><h2>Rewards & referrals</h2><p>Your demo referral code: <b id="refCode">—</b></p><p class="muted">Share the code for classroom demonstration. No real referral reward or cashback is paid.</p><div class="statbox"><small>Demo reward points</small><strong id="points">0</strong></div></div></section>
-<section id="page-support" class="page hide"><div class="panel narrow"><h2>Help & support</h2><form id="supportForm"><label>Subject<input id="ticketSubject" required></label><label>Message<textarea id="ticketMessage" rows="4" required></textarea></label><button class="btn primary">Submit demo support ticket</button></form><div id="tickets"></div></div></section>
-<section id="page-profile" class="page hide"><div class="panel narrow"><h2>Profile & security</h2><p><b>Name:</b> <span id="pName"></span></p><p><b>Email:</b> <span id="pEmail"></span></p><p><b>Wallet ID:</b> <span id="pWallet"></span></p><form id="pinForm"><h3>Change demo transaction PIN</h3><label>New 4-digit PIN<input id="newPin" type="password" inputmode="numeric" minlength="4" maxlength="4" required></label><button class="btn primary">Save PIN</button></form><p class="muted">For this local prototype, password recovery and email verification are not connected to a mail service.</p></div></section>
-<section id="page-admin" class="page hide"><div class="sectionhead"><h2>Local demo administration</h2><span class="demo-tag">NOT SECURE FOR PRODUCTION</span></div><div id="adminStats" class="stats"></div><div class="panel"><h3>Registered demo users</h3><div id="users"></div></div><div class="panel"><h3>Latest transactions</h3><div id="adminTx"></div></div><p class="muted">This is a browser-local classroom view, not a protected administrator system. A production admin role must be verified by a trusted backend/Firebase custom claims.</p></section>
-<footer>ATM Digital Bank · Independent educational simulation · Not affiliated with OPay</footer></main></div><div id="toast" role="status"></div><script src="app.js"></script></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#00a85a">
+  <meta name="description" content="ATM Digital Bank - digital wallet demonstration by ATM Digital Solutions & Services.">
+  <title>ATM Digital Bank</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- LOGIN AND REGISTRATION -->
+  <div id="authView" class="auth-wrap">
+    <div class="auth-card">
+      <div class="brand-mark">ATM</div>
+      <h1>ATM Digital Bank</h1>
+      <p class="muted">Your digital wallet demo</p>
+
+      <div class="auth-tabs">
+        <button id="showLogin" class="tab active">Login</button>
+        <button id="showRegister" class="tab">Create account</button>
+      </div>
+
+      <form id="loginForm">
+        <label>Email or phone
+          <input id="loginIdentity" required placeholder="Email or phone">
+        </label>
+        <label>Password
+          <input id="loginPassword" type="password" required placeholder="Password">
+        </label>
+        <button class="primary full">Login</button>
+      </form>
+
+      <form id="registerForm" class="hidden">
+        <label>Full name
+          <input id="regName" required placeholder="Full name">
+        </label>
+        <label>Phone number
+          <input id="regPhone" required placeholder="080...">
+        </label>
+        <label>Email
+          <input id="regEmail" type="email" required placeholder="Email address">
+        </label>
+        <label>Password
+          <input id="regPassword" type="password" minlength="6" required placeholder="At least 6 characters">
+        </label>
+        <label>4-digit transaction PIN
+          <input id="regPin" type="password" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" required placeholder="4 digits">
+        </label>
+        <button class="primary full">Create account</button>
+      </form>
+
+      <p class="fine">Educational demo only. Do not use real banking passwords or PINs.</p>
+    </div>
+  </div>
+
+  <!-- MAIN APPLICATION -->
+  <div id="appView" class="app hidden">
+    <header class="topbar">
+      <div class="brand-small">
+        <span class="brand-mark mini">ATM</span>
+        <span>ATM Digital Bank</span>
+      </div>
+      <button id="profileBtn" class="avatar">A</button>
+    </header>
+
+    <main class="content">
+
+      <!-- HOME -->
+      <section id="homePage" class="page active">
+        <div class="welcome">
+          <div>
+            <span class="muted">Welcome back,</span>
+            <h2 id="welcomeName">Customer</h2>
+          </div>
+          <span class="secure-pill">● Demo wallet</span>
+        </div>
+
+        <div class="wallet-card">
+          <div class="wallet-head">
+            <span>Available balance</span>
+            <button id="toggleBalance" class="ghost-light">Hide</button>
+          </div>
+          <div class="balance" id="balanceText">₦0.00</div>
+          <div class="account-line">
+            ATM wallet · <span id="accountNumber">0000000000</span>
+          </div>
+
+          <div class="wallet-actions">
+            <button data-action="fund">＋<small>Add money</small></button>
+            <button data-action="transfer">↗<small>Transfer</small></button>
+            <button data-page="historyPage">▤<small>History</small></button>
+          </div>
+        </div>
+
+        <div class="section-title"><h3>Quick services</h3></div>
+
+        <div class="service-grid">
+          <button class="service" data-action="airtime"><span>📱</span>Airtime</button>
+          <button class="service" data-action="data"><span>🌐</span>Data</button>
+          <button class="service" data-action="electricity"><span>💡</span>Electricity</button>
+          <button class="service" data-action="tv"><span>📺</span>TV</button>
+          <button class="service" data-action="betting"><span>🎮</span>Betting</button>
+          <button class="service" data-action="savings"><span>🐷</span>Savings</button>
+          <button class="service" data-action="loan"><span>💳</span>Loans</button>
+          <button class="service" data-page="cardsPage"><span>💠</span>Cards</button>
+        </div>
+
+        <div class="promo-card">
+          <div>
+            <b>Build better money habits</b>
+            <p>Set a savings goal in your demo wallet.</p>
+          </div>
+          <button class="outline" data-action="savings">Explore</button>
+        </div>
+
+        <div class="section-title">
+          <h3>Recent transactions</h3>
+          <button class="text-btn" data-page="historyPage">See all</button>
+        </div>
+        <div id="recentList" class="transaction-list"></div>
+      </section>
+
+      <!-- REWARDS -->
+      <section id="rewardsPage" class="page">
+        <div class="page-heading">
+          <h2>Rewards</h2>
+          <p>Demo rewards and promotional offers.</p>
+        </div>
+        <div class="feature-card green-tint">
+          <div class="feature-icon">🎁</div>
+          <h3>ATM Rewards</h3>
+          <p>Sample points from simulated activities.</p>
+          <strong id="pointsText">0 points</strong>
+        </div>
+        <div class="list-card">
+          <h3>Available offers</h3>
+          <div class="list-row"><span>🎉 Welcome reward</span><b>Coming soon</b></div>
+          <div class="list-row"><span>💚 Savings streak</span><b>Coming soon</b></div>
+          <div class="list-row"><span>⭐ Referral reward</span><b>Coming soon</b></div>
+        </div>
+      </section>
+
+      <!-- WEALTH -->
+      <section id="wealthPage" class="page">
+        <div class="page-heading">
+          <h2>Wealth</h2>
+          <p>Plan and track your savings goals.</p>
+        </div>
+        <div class="feature-card green-tint">
+          <div class="feature-icon">🌱</div>
+          <h3>Build a savings habit</h3>
+          <p>Create a savings goal and monitor progress.</p>
+          <button class="primary" data-action="savings">Create savings goal</button>
+        </div>
+        <div id="savingsList" class="list-card"></div>
+        <div class="list-card">
+          <h3>Loans</h3>
+          <p>Loan services are not available in this educational demo.</p>
+        </div>
+      </section>
+
+      <!-- CARDS -->
+      <section id="cardsPage" class="page">
+        <div class="page-heading">
+          <h2>Cards</h2>
+          <p>Sample virtual card preview.</p>
+        </div>
+        <div class="virtual-card">
+          <div class="vc-top"><b>ATM</b><span>VIRTUAL</span></div>
+          <div class="vc-number">•••• &nbsp; •••• &nbsp; •••• &nbsp;<span id="cardLast4">0000</span></div>
+          <div class="vc-bottom">
+            <span id="cardName">CARD HOLDER</span>
+            <span>••/••</span>
+          </div>
+        </div>
+        <div class="list-card">
+          <h3>Card controls</h3>
+          <div class="list-row"><span>Virtual card preview</span><b>Demo only</b></div>
+          <div class="list-row"><span>Physical card</span><b>Unavailable</b></div>
+          <p class="fine">No actual payment card is issued.</p>
+        </div>
+      </section>
+
+      <!-- TRANSACTION HISTORY -->
+      <section id="historyPage" class="page">
+        <div class="page-heading">
+          <h2>Transactions</h2>
+          <p>Your demo wallet activity.</p>
+        </div>
+        <button id="exportCsv" class="outline full">Export transactions (CSV)</button>
+        <div id="allTransactions" class="transaction-list"></div>
+      </section>
+
+      <!-- PROFILE -->
+      <section id="profilePage" class="page">
+        <div class="page-heading">
+          <h2>My account</h2>
+          <p>Manage your demo account.</p>
+        </div>
+
+        <div class="profile-card">
+          <div class="avatar large" id="profileInitial">A</div>
+          <h3 id="profileName">Customer</h3>
+          <p id="profileEmail" class="muted"></p>
+          <p id="profilePhone" class="muted"></p>
+        </div>
+
+        <div class="list-card">
+          <button class="menu-row" data-action="edit-profile">✎ <span>Edit profile</span> ›</button>
+          <button class="menu-row" data-action="change-pin">🔒 <span>Change PIN</span> ›</button>
+          <button class="menu-row" data-action="support">💬 <span>Help and support</span> ›</button>
+          <button class="menu-row" data-action="admin">▦ <span>Demo admin overview</span> ›</button>
+          <button class="menu-row danger" id="logoutBtn">↪ <span>Log out</span> ›</button>
+        </div>
+
+        <p class="fine centered">ATM Digital Solutions & Services</p>
+        <p class="fine centered">Learn • Collaborate • Achieve</p>
+      </section>
+
+    </main>
+
+    <!-- BOTTOM NAVIGATION -->
+    <nav class="bottom-nav">
+      <button class="nav-item active" data-page="homePage"><span>⌂</span>Home</button>
+      <button class="nav-item" data-page="rewardsPage"><span>🎁</span>Rewards</button>
+      <button class="nav-item" data-page="wealthPage"><span>◈</span>Wealth</button>
+      <button class="nav-item" data-page="cardsPage"><span>▣</span>Cards</button>
+      <button class="nav-item" data-page="profilePage"><span>☻</span>Me</button>
+    </nav>
+  </div>
+
+  <!-- POPUP FOR SERVICES -->
+  <dialog id="actionDialog">
+    <form method="dialog" class="dialog-form">
+      <div class="dialog-head">
+        <h3 id="dialogTitle">Action</h3>
+        <button class="close-btn" value="cancel">×</button>
+      </div>
+      <div id="dialogBody"></div>
+      <div class="dialog-actions">
+        <button class="outline" value="cancel">Cancel</button>
+        <button id="dialogSubmit" class="primary" value="default">Continue</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast"></div>
+  <script src="app.js"></script>
+</body>
+</html>
