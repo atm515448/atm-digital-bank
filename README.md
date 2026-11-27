@@ -1,24 +1,75 @@
-# ATM Digital Bank — replacement build
+ATM Digital Bank
 
-An independent, OPay-inspired **educational banking simulation** for a Computer Programming II assignment. It is not OPay and is not affiliated with OPay or any bank.
+ATM Digital Solutions & Services
 
-## Replace your GitHub files
-In your `atm-digital-bank` repository, replace these files with the matching files from this package:
-- `index.html`
-- `styles.css`
-- `app.js`
+An educational digital banking web application with a modern green-and-white interface inspired by digital banking platforms.
 
-You may also upload/replace `README.md`. Do not upload this project inside an extra nested folder; the three application files must be in the repository root beside each other.
+About the Project
 
-## GitHub commit details
-**Commit title:** `Replace ATM Digital Bank demo`
+ATM Digital Bank is a demonstration project designed to showcase how a digital banking application works. It provides a simple interface for account management, wallet operations and simulated financial services.
 
-**Extended description:** `Replace the initial prototype with a responsive ATM Digital Bank educational simulation. Fix account registration form switching and add demo wallet funding, internal transfers, airtime/data simulations, bill payment simulations, savings goals, virtual card preview, transaction history with CSV export, support tickets, profile/PIN settings, and local demo administration.`
+Features
 
-## Features
-Registration/login, demo wallet, simulated top-up, internal transfer between accounts in the same browser, mobile top-up simulation, bill payment simulation, savings goals, virtual card preview, transaction list/CSV export, support ticket form, profile and demo PIN change, local demo admin statistics and freeze/unfreeze controls.
+- User registration and login
+- Wallet dashboard and balance display
+- Demo wallet funding
+- Internal transfers between demo accounts
+- Airtime purchase simulation
+- Data purchase simulation
+- Bill payment simulation
+- Savings goals
+- Virtual card preview
+- Transaction history
+- Transaction history export (CSV)
+- User profile and PIN settings
+- Customer support section
+- Admin overview for demonstration purposes
+- Responsive mobile-friendly interface
 
-## Important limitations
-This front-end version stores all accounts and transactions in browser `localStorage`. It does not sync between different phones or browsers. Passwords and PINs are not protected like a production banking system. The admin view is local-only and is not secure. Do not use real passwords, PINs, account numbers or customer data.
+Technologies Used
 
-No actual bank transfer, cash withdrawal, airtime, data, bill payment, card transaction, email verification, or password reset occurs. To build a genuine multi-user classroom system, add Firebase Authentication, Firestore and trusted server-side Cloud Functions; enforce roles using Firebase custom claims and Firestore rules. Never let browser code directly set wallet balances.
+- HTML5
+- CSS3
+- JavaScript
+- Browser Local Storage
+- GitHub Pages
+
+Installation and Usage
+
+1. Open the ATM Digital Bank website.
+2. Register a demo account.
+3. Log in with your account details.
+4. Explore the wallet and available features.
+5. Test the simulated transactions.
+
+Project Structure
+
+atm-digital-bank/
+│
+├── index.html
+├── styles.css
+├── app.js
+└── README.md
+
+Important Notice
+
+ATM Digital Bank is an educational demonstration application.
+
+- It is not an official OPay application.
+- It is not affiliated with or endorsed by OPay.
+- Transactions are simulations only.
+- No real money is transferred or received.
+- User data is stored locally in the browser.
+- It is not intended for real banking operations.
+
+Developer
+
+Abdussalam Tahir Malumfashi
+
+ATM Digital Solutions & Services
+
+Slogan: Learn • Collaborate • Achieve
+
+License
+
+This project is provided for educational and demonstration purposes.
